@@ -17,6 +17,6 @@
   "producer_chip": "cc",
   "category": "Core OS",
   "rom_format": 1,
-  "version": "v0.1.0",
+  "version": "v0.1.1",
   "repo": "meandgrok/roseweb-tool"
 }

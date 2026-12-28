@@ -54,16 +54,25 @@
     var s = String(text || "").trim();
     if (!s) return "";
     if (/^about:blank$/i.test(s)) return s;
-    if (/^https?:\/\//i.test(s)) return s;
+    if (/^https?:/i.test(s)) return isWebUrl(s) ? s : ""; // needs http(s):// plus a real host
     if (/^localhost(:\d+)?([\/?#]|$)/i.test(s) || /^127\.0\.0\.1(:\d+)?([\/?#]|$)/.test(s)) return "http://" + s;
     if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return ""; // refuse javascript:, file:, data:, etc.
     if (/^[^\s]+\.[^\s]{2,}([\/?#].*)?$/.test(s) || /^[^\s]+\.[^\s]+:\d+/.test(s)) return "https://" + s;
     if (!/\s/.test(s) && /^[^\s]+\.[^\s]+/.test(s)) return "https://" + s;
     return "https://duckduckgo.com/?q=" + encodeURIComponent(s);
   }
+  function isWebUrl(s) {
+    // Only http(s) addresses with a real, non-empty host count (bare "http://" or "https://" do not).
+    if (!/^https?:\/\//i.test(s)) return false;
+    try {
+      var u = new URL(s);
+      return (u.protocol === "http:" || u.protocol === "https:") && !!u.hostname;
+    } catch (e) { return false; }
+  }
   function safeUrl(u) {
-    var s = String(u || "");
-    return /^(https?:\/\/|about:blank$)/i.test(s) ? s : "";
+    var s = String(u || "").trim();
+    if (/^about:blank$/i.test(s)) return "about:blank";
+    return isWebUrl(s) ? s : "";
   }
   function prettyUrl(u) { return String(u || "").replace(/^https:\/\//, ""); }
   function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
@@ -130,9 +139,16 @@
     if (fbUrl) fbUrl.textContent = prettyUrl(state.url);
     var open = $("btnOpenTab");
     if (open) {
-      open.href = state.url;
       var h = hostOf(state.url);
-      open.textContent = "Open " + (h || CFG.homeLabel) + " in a new tab";
+      if (/^about:blank$/i.test(state.url) || !h) {
+        open.removeAttribute("href");
+        open.textContent = "Open in a new tab";
+        open.setAttribute("aria-disabled", "true");
+      } else {
+        open.href = state.url;
+        open.removeAttribute("aria-disabled");
+        open.textContent = "Open " + h + " in a new tab";
+      }
     }
     var errOpen = $("errOpen");
     if (errOpen) errOpen.href = state.url;
@@ -225,7 +241,7 @@
       var u = safeUrl(e.url);
       if (!u) return;
       if (CFG.kind === "web") navigate(u);
-      else window.open(u, "_blank", "noopener");
+      else openInNewTab(u);
     });
     // Zoom keys pressed while focus is inside the guest page.
   }
@@ -304,6 +320,19 @@
     toastT = setTimeout(function () { t.hidden = true; }, 2200);
   }
 
+  function openInNewTab(u) {
+    u = safeUrl(u);
+    if (!u || /^about:blank$/i.test(u)) return;
+    var a = document.createElement("a");
+    a.href = u;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
   // ---------- shortcuts panel ----------
   var keys = $("keys");
   function toggleKeys(force) {
@@ -322,8 +351,9 @@
   $("btnRetry").addEventListener("click", reload);
 
   $("btnPop").addEventListener("click", function () {
-    var w = window.open(state.url, "_blank", "noopener");
-    if (!w) toast("Your browser blocked the new tab.");
+    // With "noopener", window.open always returns null even when the tab opens, so never
+    // read that null as "blocked". Open through a real link instead.
+    openInNewTab(state.url);
   });
 
   if (urlInput) {
@@ -339,7 +369,7 @@
         navigate(u);
         if (engine === "fallback") {
           // Plain browser: take the person straight to the page in a new tab.
-          window.open(u, "_blank", "noopener");
+          openInNewTab(u);
         }
         urlInput.blur();
       } else if (e.key === "Escape") {

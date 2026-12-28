@@ -119,9 +119,13 @@ html[data-rosewood-hosted="true"] [data-rw-standalone-header],
 html[data-rw-framed="true"] [data-rw-standalone-header] { display: none !important; }
 
 /* Cartridge art follows the skin's scheme. */
-.rw-cart-ico--light { display: none; }
-html[data-theme="DEX_LIGHT"] .rw-cart-ico--dark { display: none; }
-html[data-theme="DEX_LIGHT"] .rw-cart-ico--light { display: block; }
+/* Specificity + !important so a skin's `.rw-cart-btn img { display: block }` cannot show both. */
+.rw-cart-btn img.rw-cart-ico--light,
+img.rwb-fallback-art.rw-cart-ico--light { display: none !important; }
+html[data-theme="DEX_LIGHT"] .rw-cart-btn img.rw-cart-ico--dark,
+html[data-theme="DEX_LIGHT"] img.rwb-fallback-art.rw-cart-ico--dark { display: none !important; }
+html[data-theme="DEX_LIGHT"] .rw-cart-btn img.rw-cart-ico--light,
+html[data-theme="DEX_LIGHT"] img.rwb-fallback-art.rw-cart-ico--light { display: block !important; }
 
 /* ---------- quiet toolbar ---------- */
 .rwb-toolbar {
@@ -150,8 +154,8 @@ html[data-rom-kind="web"] .rwb-spring { display: none; }
   border: var(--dex-role-edge-w, 1px) solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: var(--dex-role-icon, var(--dex-mute, var(--dex-role-bar-ink, var(--rw-bar-ink))));
-  opacity: 0.86;
+  color: var(--dex-role-bar-ink, var(--rw-bar-ink));
+  opacity: 1;
   cursor: pointer;
   flex: 0 0 auto;
   transition: background 110ms ease, color 110ms ease, opacity 110ms ease;
@@ -184,7 +188,7 @@ html[data-rom-kind="web"] .rwb-spring { display: none; }
   font: inherit;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-  opacity: 0.86;
+  opacity: 1;
   cursor: pointer;
   flex: 0 0 auto;
 }
