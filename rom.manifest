@@ -1,0 +1,22 @@
+{
+  "title": "roseWEB",
+  "sku": "cc.web",
+  "id": "cc.web",
+  "profile": "desk",
+  "width": 980,
+  "height": 680,
+  "debug": false,
+  "port": 43191,
+  "spawn": [
+    "python",
+    "prod\\web_sys\\server.py"
+  ],
+  "description": "A web browser on the Rosewood desk. Opens alicebox.io, with Back, Forward, Reload, Home, an address bar, and page zoom.",
+  "producer_id": "cc",
+  "producer": "CC",
+  "producer_chip": "cc",
+  "category": "Core OS",
+  "rom_format": 1,
+  "version": "v0.1.0",
+  "repo": "meandgrok/roseweb-tool"
+}

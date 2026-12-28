@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="DEX_DARK" data-rom-kind="web">
+<head>
+  <meta charset="utf-8" />
+  <script>/* Inside any iframe (a Rosewood OS window) never paint roseWEB's own header, even before the desk marks hosted mode. */
+  try { if (window.self !== window.top) document.documentElement.setAttribute("data-rw-framed", "true"); } catch (e) { document.documentElement.setAttribute("data-rw-framed", "true"); }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>roseWEB</title>
+  <link rel="icon" href="assets/icons/dark/roseWEB_64.png" />
+  <link rel="stylesheet" href="app.css" />
+  <script src="http://127.0.0.1:43170/skins/dsc-load.js" data-rom="cc.web" data-pick></script>
+</head>
+<body>
+  <div class="rw-app" id="app">
+    <!-- Standalone only: when seated on the Rosewood desk the host draws the single top bar. -->
+    <header class="rw-win-bar" data-rw-standalone-header>
+      <span class="rw-cart-btn" aria-hidden="true">
+        <img class="rw-cart-ico rw-cart-ico--dark" src="assets/icons/dark/roseWEB_64.png" alt="" draggable="false" />
+        <img class="rw-cart-ico rw-cart-ico--light" src="assets/icons/light/roseWEB_64.png" alt="" draggable="false" />
+      </span>
+      <span class="rw-win-title" id="winTitle">roseWEB</span>
+      <span class="rw-win-drag"></span>
+    </header>
+
+    <!-- roseWEB's own quiet controls: borderless ghost icons. -->
+    <div class="rwb-toolbar" id="toolbar" role="toolbar" aria-label="Browser controls">
+      <button type="button" class="rw-action-btn rwb-back" id="btnBack" data-tip="Back (Alt+Left)" aria-label="Back (Alt+Left)" hidden>
+        <svg class="rw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <button type="button" class="rw-action-btn rwb-fwd" id="btnFwd" data-tip="Forward (Alt+Right)" aria-label="Forward (Alt+Right)" hidden>
+        <svg class="rw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+      </button>
+      <button type="button" class="rw-action-btn rwb-reload" id="btnReload" data-tip="Reload (Ctrl+R)" aria-label="Reload (Ctrl+R)">
+        <svg class="rw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></svg>
+      </button>
+      <button type="button" class="rw-action-btn rwb-home" id="btnHome" data-tip="Home · alicebox.io (Alt+Home)" aria-label="Home · alicebox.io (Alt+Home)">
+        <svg class="rw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 9.8V19a.8.8 0 0 0 .8.8h3.4v-5.2h3.2v5.2H17a.8.8 0 0 0 .8-.8V9.8"/></svg>
+      </button>
+      <input class="rwb-url" id="urlInput" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Search or enter address" aria-label="Address and search" />
+      <span class="rwb-spring" aria-hidden="true"></span>
+      <span class="rw-act-sep rwb-zoomgroup" aria-hidden="true"></span>
+      <button type="button" class="rw-action-btn rwb-zoomgroup" id="btnZoomOut" data-tip="Zoom out (Ctrl+-)" aria-label="Zoom out (Ctrl+-)">
+        <svg class="rw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg>
+      </button>
+      <button type="button" class="rwb-zoom rwb-zoomgroup" id="btnZoomReset" data-tip="Reset zoom (Ctrl+0)" aria-label="Reset zoom (Ctrl+0)">100%</button>
+      <button type="button" class="rw-action-btn rwb-zoomgroup" id="btnZoomIn" data-tip="Zoom in (Ctrl++)" aria-label="Zoom in (Ctrl++)">
+        <svg class="rw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 6v12M6 12h12"/></svg>
+      </button>
+      <span class="rw-act-sep" aria-hidden="true"></span>
+      <button type="button" class="rw-action-btn" id="btnPop" data-tip="Open in your browser" aria-label="Open in your browser">
+        <svg class="rw-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/rosewood-action-icons-sprite.svg#rw-ic-pop"/></svg>
+      </button>
+    </div>
+
+    <main class="rwb-page" id="page">
+      <!-- The live page is mounted here as a Chromium <webview> inside Rosewood Desktop. -->
+      <section class="rwb-fallback" id="fallback" hidden aria-labelledby="fbTitle">
+        <img class="rwb-fallback-art rw-cart-ico--dark" src="assets/icons/dark/roseWEB_512.png" alt="" draggable="false" />
+        <img class="rwb-fallback-art rw-cart-ico--light" src="assets/icons/light/roseWEB_512.png" alt="" draggable="false" />
+        <h1 class="rwb-fallback-title" id="fbTitle">roseWEB</h1>
+        <p class="rwb-fallback-url" id="fbUrl"></p>
+        <p class="rwb-fallback-note" id="fbNote">roseWEB shows live pages inside Rosewood Desktop. In this browser, open the page in its own tab.</p>
+        <a class="rw-btn-primary rwb-open" id="btnOpenTab" href="https://alicebox.io" target="_blank" rel="noopener noreferrer">Open alicebox.io in a new tab</a>
+      </section>
+      <section class="rwb-error" id="error" hidden aria-live="polite">
+        <p class="rwb-error-msg" id="errMsg">This page could not be opened.</p>
+        <p class="rwb-error-detail" id="errDetail"></p>
+        <div class="rwb-error-actions">
+          <button type="button" class="rw-btn-primary" id="btnRetry">Try again</button>
+          <a class="rwb-quiet-link" id="errOpen" href="https://alicebox.io" target="_blank" rel="noopener noreferrer">Open in your browser</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="rw-tip" id="tip" role="tooltip" hidden><span class="rw-tip-lab"></span></div>
+  <div class="rw-toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="rwb-keys" id="keys" role="dialog" aria-label="Keyboard shortcuts" hidden>
+    <p class="rwb-keys-title">Keyboard shortcuts</p>
+    <dl class="rwb-keys-list">
+      <dt>Alt+Left / Alt+Right</dt><dd>Back / Forward</dd>
+      <dt>Ctrl+R</dt><dd>Reload</dd>
+      <dt>Alt+Home</dt><dd>Home · alicebox.io</dd>
+      <dt>Ctrl+L</dt><dd>Address bar</dd>
+      <dt>Ctrl++ / Ctrl+-</dt><dd>Zoom in / out</dd>
+      <dt>Ctrl+0</dt><dd>Reset zoom</dd>
+      <dt>?</dt><dd>Keyboard shortcuts</dd>
+    </dl>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
