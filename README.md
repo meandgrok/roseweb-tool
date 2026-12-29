@@ -1,4 +1,8 @@
-![roseWEB](header.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner/roseweb-banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/banner/roseweb-banner-light.png">
+  <img alt="roseWEB: Browse the web right on your Rosewood desk." src="docs/banner/roseweb-banner-light.png" width="100%">
+</picture>
 
 # roseWEB · cc.web
 
