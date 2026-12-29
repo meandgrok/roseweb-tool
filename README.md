@@ -12,6 +12,12 @@ roseWEB is a web browser on the Rosewood desk. It opens alicebox.io, and its qui
 
 Part of [Rosewood OS](https://github.com/meandgrok/rom-deck-surface), shared as part of [me & grok](https://github.com/meandgrok). Design rules: [rosewood-hig](https://github.com/meandgrok/rosewood-hig).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roseweb-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roseweb-light.png">
+  <img alt="roseWEB showing the public ALICE_BOX home page at alicebox.io." src="docs/screenshots/roseweb-light.png" width="100%">
+</picture>
+
 ## How it shows pages
 
 - **Inside Rosewood Desktop (the Electron shell):** roseWEB hosts a Chromium `<webview partition="persist:rosewood">`, so sites that refuse iframes render normally and sign-ins survive restarts.
